@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Hub — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="cc-sidebar"></aside>
+    <div class="main-content">
+      <header class="topbar" id="cc-topbar"></header>
+      <main class="page-body">
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="cc-card p-0 overflow-hidden mb-4">
+              <div class="profile-banner" id="pf-banner">
+                <input type="file" id="banner-upload-input" accept="image/*" class="d-none">
+                <button type="button" class="profile-banner-edit" onclick="document.getElementById('banner-upload-input').click()"><i class="bi bi-camera me-1"></i> Edit Cover</button>
+              </div>
+              <div class="p-4 pt-0">
+                <div class="d-flex align-items-end justify-content-between flex-wrap gap-3" style="margin-top:-46px">
+                  <div class="d-flex align-items-end gap-3 flex-wrap">
+                    <span id="pf-otw-ring" class="open-to-work-ring">
+                      <img id="pf-avatar-img" src="" alt="Pinal Patel" class="avatar-img" width="96" height="96" style="border:3px solid #fff">
+                      <span id="pf-otw-tag" class="open-to-work-tag">#OPENTOWORK</span>
+                    </span>
+                    <div class="pb-1">
+                      <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <h2 class="fw-bold mb-0" style="font-size:23px" id="pf-name">Pinal Patel</h2>
+                        <span class="cc-pill pill-green" style="font-size:11.5px"><i class="bi bi-check2"></i> GitHub Verified</span>
+                      </div>
+                      <div class="text-secondary small" id="pf-role-line"></div>
+                      <div class="text-muted" style="font-size:12px"><i class="bi bi-geo-alt me-1"></i><span id="pf-location"></span></div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <a href="settings.html" class="btn-cc-outline btn-sm-cc"><i class="bi bi-pencil"></i> Edit Profile</a>
+                    <a href="feed.html" class="btn-cc-primary btn-sm-cc"><i class="bi bi-plus-lg"></i> Create Post</a>
+                  </div>
+                </div>
+                <p class="small text-secondary mt-3 mb-3" id="pf-bio"></p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <a href="https://github.com" target="_blank" class="btn-cc-outline btn-sm-cc"><i class="bi bi-github"></i> GitHub</a>
+                  <a href="https://linkedin.com" target="_blank" class="btn-cc-outline btn-sm-cc"><i class="bi bi-linkedin text-primary"></i> LinkedIn</a>
+                  <span class="code-pill-box" style="cursor:pointer" onclick="copyText(document.getElementById('pf-url-text').textContent, 'Portfolio URL copied!')"><span id="pf-url-text"></span><i class="bi bi-copy text-muted"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-card mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="cc-card-title">Completed Projects</h2><span class="cc-pill pill-gray">2 Projects</span></div>
+              <div class="row g-3" id="pf-projects"></div>
+            </div>
+
+            <div class="cc-card mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="cc-card-title"><i class="bi bi-briefcase text-indigo me-2"></i>Experience</h2>
+                <button class="btn-cc-outline btn-sm-cc" data-bs-toggle="modal" data-bs-target="#addExpModal"><i class="bi bi-plus-lg"></i> Add</button>
+              </div>
+              <div id="pf-experience"></div>
+            </div>
+
+            <div class="cc-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="cc-card-title"><i class="bi bi-check-circle text-indigo me-2"></i>Verified Skills &amp; Endorsements</h2>
+                <span class="small text-muted">Click any skill to endorse</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-3" id="pf-skills"></div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="cc-card mb-4">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-mortarboard text-indigo me-2"></i>Education</h2>
+              <div id="pf-education"></div>
+            </div>
+            <div class="cc-card mb-4">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-award text-indigo me-2"></i>Verified Certifications</h2>
+              <div id="pf-certs"></div>
+              <div class="text-end mt-2"><a href="learning.html" class="text-indigo fw-semibold small">Manage Certifications →</a></div>
+            </div>
+            <div class="cc-card">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-patch-check text-indigo me-2"></i>Achievements &amp; Milestones</h2>
+              <div class="small py-2 fw-medium"><i class="bi bi-award text-amber me-2"></i>Top 10% SQL Assessment Scorer</div>
+              <div class="small py-2 fw-medium"><i class="bi bi-trophy text-amber me-2"></i>2 Completed Projects · 1 Team Lead Role</div>
+              <div class="small py-2 fw-medium"><i class="bi bi-star text-amber me-2"></i>4.85 Avg Peer Review Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="addExpModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content rounded-4 border-0 p-2"><div class="modal-header border-0"><h5 class="modal-title fw-bold">Add Experience</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form id="add-exp-form"><div class="modal-body pt-0"><div class="mb-2"><label class="cc-label">Title</label><input id="exp-title" class="cc-input" placeholder="e.g., Data Analyst Intern" required></div><div class="mb-2"><label class="cc-label">Organization</label><input id="exp-org" class="cc-input" placeholder="e.g., Razorpay" required></div><div class="mb-2"><label class="cc-label">Duration</label><input id="exp-period" class="cc-input" placeholder="e.g., Jan 2027 – Mar 2027" required></div><div class="mb-2"><label class="cc-label">Description</label><textarea id="exp-desc" class="cc-textarea" rows="2"></textarea></div></div><div class="modal-footer border-0"><button type="button" class="btn-cc-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-cc-primary">Save</button></div></form></div></div></div>
+        <div class="modal fade" id="caseStudyModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content rounded-4 border-0 p-2"><div class="modal-header border-0"><h5 class="modal-title fw-bold" id="cs-title">Case Study</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body pt-0"><span class="cc-pill pill-indigo mb-2" id="cs-role"></span><p class="small text-secondary" id="cs-desc"></p><div class="p-3 bg-light rounded-3 small"><strong>Key Outcomes:</strong> Cleaned dataset, built evaluation dashboard, and achieved 4.8+ peer review score.</div></div><div class="modal-footer border-0"><button type="button" class="btn-cc-primary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hubs.js"></script>
+  <script>initPortfolioHub();</script>
+</body>
+</html>

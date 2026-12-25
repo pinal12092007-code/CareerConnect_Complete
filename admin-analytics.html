@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Analytics — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="cc-sidebar"></aside>
+    <div class="main-content">
+      <header class="topbar" id="cc-topbar"></header>
+      <main class="page-body">
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-3"><div class="kpi-card"><div class="small fw-semibold text-secondary">Active Students</div><div class="kpi-number mt-1">420</div><div class="small text-teal mt-1">92% Engagement</div></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card"><div class="small fw-semibold text-secondary">Avg Readiness</div><div class="kpi-number mt-1">74%</div><div class="small text-teal mt-1">+9% This Sem</div></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card"><div class="small fw-semibold text-secondary">Projects Completed</div><div class="kpi-number mt-1">184</div><div class="small text-indigo mt-1">Avg 2.1 / Student</div></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card"><div class="small fw-semibold text-secondary">Internship Ready</div><div class="kpi-number mt-1">148</div><div class="small text-teal mt-1">Score 75%+</div></div></div>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <div class="cc-card h-100">
+                  <h2 class="cc-card-title">Readiness Score Trend</h2>
+                  <p class="cc-card-subtitle mb-3">Average batch readiness score over time</p>
+                  <canvas id="anaTrendChart" height="155"></canvas>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="cc-card h-100">
+                  <h2 class="cc-card-title mb-3">Top Career Tracks</h2>
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="donut-wrap m-0" style="width:146px;height:146px">
+                      <canvas id="anaTracksChart"></canvas>
+                      <div class="donut-center"><div class="fs-5 fw-bold">420</div><div class="text-muted" style="font-size:11px">Students</div></div>
+                    </div>
+                    <div class="flex-grow-1 small">
+                      <div class="d-flex justify-content-between py-1"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#14A88B;margin-right:6px"></span>Data Analyst</span><strong>42%</strong></div>
+                      <div class="d-flex justify-content-between py-1"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4F46E5;margin-right:6px"></span>Full Stack</span><strong>28%</strong></div>
+                      <div class="d-flex justify-content-between py-1"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#818CF8;margin-right:6px"></span>AI &amp; ML</span><strong>18%</strong></div>
+                      <div class="d-flex justify-content-between py-1"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F15B6C;margin-right:6px"></span>UI/UX</span><strong>12%</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-card">
+              <h2 class="cc-card-title mb-2">Student Readiness Directory</h2>
+              <div class="tabs-bar-wrap mb-3">
+                <div class="cc-tabs">
+                  <button class="cc-tab-btn active" data-dir-tab="All">All Students</button>
+                  <button class="cc-tab-btn" data-dir-tab="Ready">Internship Ready</button>
+                  <button class="cc-tab-btn" data-dir-tab="Support">Needs Support</button>
+                </div>
+              </div>
+              <div class="cc-table-wrap"><table class="cc-table"><thead><tr><th>Student</th><th>Target Role</th><th>Readiness</th><th>Projects</th><th>Top Gap</th><th>Status</th></tr></thead><tbody id="ana-dir-tbody"></tbody></table></div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="cc-card mb-4">
+              <h2 class="cc-card-title">Top Batch Skill Gaps</h2>
+              <p class="cc-card-subtitle mb-3">Most common missing skills across 420 students</p>
+              <div class="mb-3"><div class="small fw-semibold mb-1">Power BI — 62%</div><div class="match-track" style="height:8px"><div class="match-fill-red" style="width:62%"></div></div></div>
+              <div class="mb-3"><div class="small fw-semibold mb-1">SQL Optimization — 48%</div><div class="match-track" style="height:8px"><div class="match-fill-amber" style="width:48%"></div></div></div>
+              <div class="mb-3"><div class="small fw-semibold mb-1">REST APIs — 41%</div><div class="match-track" style="height:8px"><div class="match-fill-indigo" style="width:41%"></div></div></div>
+              <div class="mb-3"><div class="small fw-semibold mb-1">Git &amp; GitHub — 29%</div><div class="match-track" style="height:8px"><div class="match-fill-teal" style="width:29%"></div></div></div>
+              <a href="admin-courses.html" class="small fw-semibold text-indigo">Assign Courses →</a>
+            </div>
+            <div class="cc-card">
+              <h2 class="cc-card-title">Department Readiness</h2>
+              <p class="cc-card-subtitle mb-3">Comparing student readiness across departments</p>
+              <div class="mb-3"><div class="small fw-semibold mb-1">B.Sc. Data Science — 78%</div><div class="match-track" style="height:8px"><div class="match-fill-teal" style="width:78%"></div></div></div>
+              <div class="mb-3"><div class="small fw-semibold mb-1">B.Sc. IT — 72%</div><div class="match-track" style="height:8px"><div class="match-fill-indigo" style="width:72%"></div></div></div>
+              <div class="mb-3"><div class="small fw-semibold mb-1">Computer Science — 70%</div><div class="match-track" style="height:8px"><div class="match-fill-blue" style="width:70%"></div></div></div>
+              <div class="small text-muted">Placement Benchmark: 75%</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+  <script>initAdminAnalytics();</script>
+</body>
+</html>

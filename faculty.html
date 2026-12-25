@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Public Profile — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="public-topbar">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <a href="dashboard.html" class="d-flex align-items-center gap-2"><span id="pub-logo"></span><div><div class="brand-title">CareerConnect</div><span class="brand-subtitle">Your Career Pathway</span></div></a>
+      <span class="cc-pill pill-indigo">Public Profile · Read-Only</span>
+      <a href="dashboard.html" class="small fw-semibold text-secondary">← Back to Dashboard</a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a href="messages.html?to=meera-kulkarni" class="btn-cc-outline"><i class="bi bi-chat-dots"></i> Message</a>
+      <button class="btn-cc-outline" onclick="copyText(window.location.href, 'Faculty link copied!')"><i class="bi bi-share"></i> Share Profile</button>
+      <button class="btn-cc-primary" onclick="showToast('Verification request submitted to Placement Cell!')"><i class="bi bi-shield-check"></i> Request Verification</button>
+    </div>
+  </header>
+  <main class="page-body" style="max-width:1240px">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="cc-card mb-4">
+          <div class="d-flex align-items-center gap-4 flex-wrap">
+            <img id="pf-fac-avatar" src="" alt="Dr. Meera Kulkarni" class="avatar-img" width="94" height="94">
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1"><h2 class="fw-bold mb-0" style="font-size:24px" id="pf-fac-name">Dr. Meera Kulkarni</h2><span class="cc-pill pill-indigo"><i class="bi bi-patch-check-fill"></i> Verified Faculty · Admin</span></div>
+              <div class="text-secondary small" id="pf-fac-role"></div>
+              <div class="text-muted small mb-2"><i class="bi bi-bank me-1"></i><span id="pf-fac-inst"></span></div>
+              <p class="small text-secondary mb-3" id="pf-fac-bio"></p>
+              <div class="d-flex flex-wrap align-items-center gap-2"><a href="https://linkedin.com" target="_blank" class="btn-cc-outline btn-sm-cc"><i class="bi bi-linkedin text-primary"></i> LinkedIn</a><span class="code-pill-box" style="cursor:pointer" onclick="copyText('careerconnect.app/faculty/meera-kulkarni', 'URL copied!')">careerconnect.app/faculty/meera-kulkarni <i class="bi bi-copy text-muted"></i></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3">Platform Contributions</h3><div class="row g-3"><div class="col-md-4"><div class="border rounded-3 p-3"><div class="fs-4 fw-bold">36</div><div class="fw-semibold small">Projects</div><div class="text-muted" style="font-size:12px">Curated &amp; Published</div></div></div><div class="col-md-4"><div class="border rounded-3 p-3"><div class="fs-4 fw-bold">28</div><div class="fw-semibold small">Internships</div><div class="text-muted" style="font-size:12px">Official Links Verified</div></div></div><div class="col-md-4"><div class="border rounded-3 p-3"><div class="fs-4 fw-bold">37</div><div class="fw-semibold small">Datasets</div><div class="text-muted" style="font-size:12px">Open Licenses Checked</div></div></div></div></div>
+        <div class="cc-card"><div class="d-flex justify-content-between align-items-center mb-3"><h3 class="cc-card-title">Recently Curated &amp; Verified</h3><span class="cc-pill pill-gray">3 Recent</span></div><div class="d-flex justify-content-between align-items-center py-2 border-bottom flex-wrap gap-2"><span class="fw-semibold small">Data Analyst Intern · Razorpay</span><div class="d-flex gap-2"><span class="cc-pill pill-blue">Internship</span><span class="cc-pill pill-green"><i class="bi bi-check2"></i> Verified Official Link</span></div></div><div class="d-flex justify-content-between align-items-center py-2 border-bottom flex-wrap gap-2"><span class="fw-semibold small">Bike Rental Demand Prediction</span><div class="d-flex gap-2"><span class="cc-pill pill-indigo">Project</span><span class="cc-pill pill-green"><i class="bi bi-check2"></i> Published</span></div></div><div class="d-flex justify-content-between align-items-center pt-2 flex-wrap gap-2"><span class="fw-semibold small">Student Performance Records · Kaggle</span><div class="d-flex gap-2"><span class="cc-pill pill-teal">Dataset</span><span class="cc-pill pill-green"><i class="bi bi-check2"></i> License Verified</span></div></div></div>
+      </div>
+      <div class="col-lg-4">
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3">Focus Areas &amp; Domains</h3><div class="d-flex flex-wrap gap-2"><span class="cc-pill pill-indigo">Data Science</span><span class="cc-pill pill-teal">Placement Guidance</span><span class="cc-pill pill-indigo">Web Development</span><span class="cc-pill pill-teal">Dataset Ethics</span><span class="cc-pill pill-indigo">Career Readiness</span></div></div>
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3">Office Hours &amp; Guidance</h3><div class="small mb-2"><i class="bi bi-clock me-2 text-muted"></i><span id="pf-fac-hours"></span></div><div class="small mb-2"><i class="bi bi-geo-alt me-2 text-muted"></i><span id="pf-fac-room"></span></div><div class="small text-muted fst-italic"><i class="bi bi-lightbulb me-2"></i>For official internship verification &amp; project queries</div></div>
+        <div class="privacy-card"><div class="fw-bold mb-2 d-flex align-items-center gap-2"><i class="bi bi-lock text-muted"></i> Privacy Protected</div><div class="small text-secondary mb-2">Admin controls hidden from public view</div><ul class="small text-muted mb-0 ps-3"><li>Admin Invite Code &amp; 2FA settings</li><li>User roles &amp; moderation logs</li><li>Private student records &amp; emails</li></ul></div>
+      </div>
+    </div>
+  </main>
+  <script src="js/avatars.js"></script><script src="js/data.js"></script><script src="js/api.js"></script><script src="js/layout.js"></script><script src="js/profile.js"></script>
+  <script>initPublicFacultyProfile();</script>
+</body>
+</html>

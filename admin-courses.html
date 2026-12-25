@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Courses — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="cc-sidebar"></aside>
+    <div class="main-content">
+      <header class="topbar" id="cc-topbar"></header>
+      <main class="page-body">
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="row g-3 mb-4">
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Total Courses</div><div class="kpi-number mt-1" id="ac-kpi-total">48</div><div class="small text-teal mt-1">+6 This Month</div></div></div>
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Learning Paths</div><div class="kpi-number mt-1">6</div><div class="small text-indigo mt-1">Domain Tracks</div></div></div>
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Avg Completion</div><div class="kpi-number mt-1">68%</div><div class="small text-teal mt-1">Across 420 Students</div></div></div>
+            </div>
+            <div class="cc-card">
+              <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="cc-card-title">Course &amp; Resource Catalog</h2><span class="cc-pill pill-gray" id="ac-pill-cnt">48 Courses</span></div>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 border-bottom pb-1">
+                <div class="cc-tabs"><button class="cc-tab-btn active" data-ac-tab="All" id="ac-tab-all">All (48)</button><button class="cc-tab-btn" data-ac-tab="Data Science">Data Science</button><button class="cc-tab-btn" data-ac-tab="Web">Web Dev</button><button class="cc-tab-btn" data-ac-tab="AI & ML">AI &amp; ML</button></div>
+                <select id="ac-level-filter" class="cc-select mb-1" style="width:auto"><option value="All">All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+              </div>
+              <div class="cc-table-wrap"><table class="cc-table"><thead><tr><th>Course Title</th><th>Level</th><th>Target Skill</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ac-tbody"></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="cc-card mb-4">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-book me-2 text-muted"></i>Quick Add Course</h2>
+              <div class="mb-2"><label class="cc-label">Course Title</label><input id="qc-title" class="cc-input" value="Tableau for Business Analytics"></div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label class="cc-label">Domain</label><select id="qc-domain" class="cc-select"><option>Data Science</option><option>Web Development</option><option>AI &amp; ML</option></select></div>
+                <div class="col-6"><label class="cc-label">Level</label><select id="qc-level" class="cc-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label class="cc-label">Duration</label><input id="qc-duration" class="cc-input" value="10 hrs"></div>
+                <div class="col-6"><label class="cc-label">Resource Type</label><select id="qc-type" class="cc-select"><option>Certificate</option><option>Tutorial</option><option>Workshop</option></select></div>
+              </div>
+              <div class="mb-2"><label class="cc-label">Maps to Skill Gap</label><div class="chip-input-box" id="qc-tags-box"></div></div>
+              <div class="mb-3"><label class="cc-label">Course Resource Link</label><div class="input-icon-wrap"><i class="bi bi-link-45deg left-ico"></i><input class="cc-input" placeholder="Paste verified tutorial or course link"></div></div>
+              <div class="row g-2">
+                <div class="col-6"><button type="button" id="qc-save-draft" class="btn-cc-outline w-100">Save Draft</button></div>
+                <div class="col-6"><button type="button" id="qc-publish" class="btn-cc-primary w-100">Publish Course</button></div>
+              </div>
+            </div>
+            <div class="cc-card">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-trophy text-indigo me-2"></i>Active Learning Paths</h2>
+              <div id="ac-paths-list" class="mb-3"></div>
+              <button type="button" id="ac-new-path" class="border-0 bg-transparent text-indigo fw-semibold small p-0">+ Create New Path →</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+  <script>initAdminCourses();</script>
+</body>
+</html>

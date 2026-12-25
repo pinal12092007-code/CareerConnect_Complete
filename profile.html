@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Student Profile — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="public-topbar">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <a href="dashboard.html" class="d-flex align-items-center gap-2"><span id="pub-logo"></span><div><div class="brand-title">CareerConnect</div><span class="brand-subtitle">Your Career Pathway</span></div></a>
+      <span class="cc-pill pill-teal"><i class="bi bi-eye"></i> Public View · Read-Only</span>
+      <a href="collaborate.html" class="small fw-semibold text-indigo">← Back to Collaboration Hub</a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a id="ps-msg-btn" href="messages.html?to=sneha-rao" class="btn-cc-outline"><i class="bi bi-chat-dots"></i> Message</a>
+      <button class="btn-cc-outline" onclick="copyText(window.location.href, 'Public profile link copied!')"><i class="bi bi-share"></i> Share Link</button>
+      <button class="btn-cc-primary" onclick="showToast('Team invitation sent!')"><i class="bi bi-person-plus"></i> Invite to Team</button>
+    </div>
+  </header>
+  <main class="page-body" style="max-width:1240px">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="cc-card mb-4">
+          <div class="d-flex align-items-center gap-4 flex-wrap">
+            <img id="ps-avatar" src="" alt="Student" class="avatar-img" width="94" height="94">
+            <div class="flex-grow-1">
+              <h2 class="fw-bold mb-1" style="font-size:24px" id="ps-name">Sneha Rao</h2>
+              <div class="text-secondary small mb-1" id="ps-subtitle"></div>
+              <div class="text-muted mb-2" style="font-size:12px"><i class="bi bi-geo-alt me-1"></i><span id="ps-location"></span></div>
+              <div class="d-flex flex-wrap gap-2 mb-3"><span class="cc-pill pill-green"><i class="bi bi-check2"></i> GitHub Verified</span><span class="cc-pill pill-teal"><i class="bi bi-check2"></i> Open to Teams</span></div>
+              <p class="small text-secondary mb-3" id="ps-bio"></p>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <a href="https://github.com" target="_blank" class="btn-cc-outline btn-sm-cc"><i class="bi bi-github"></i> GitHub</a>
+                <a href="https://linkedin.com" target="_blank" class="btn-cc-outline btn-sm-cc"><i class="bi bi-linkedin text-primary"></i> LinkedIn</a>
+                <span class="code-pill-box" style="cursor:pointer" onclick="copyText(document.getElementById('ps-url').textContent, 'URL copied!')"><span id="ps-url"></span><i class="bi bi-copy text-muted"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3" id="ps-proj-heading">Public Completed Projects</h3><div class="row g-3" id="ps-projects"></div></div>
+        <div class="cc-card"><div class="d-flex justify-content-between align-items-center mb-3"><h3 class="cc-card-title">Verified Skills</h3><span class="small text-muted">Click to endorse</span></div><div class="d-flex flex-wrap gap-2" id="ps-skills"></div></div>
+      </div>
+      <div class="col-lg-4">
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3">Verified Certifications</h3><div id="ps-certs"></div></div>
+        <div class="cc-card mb-4"><h3 class="cc-card-title mb-3">Public Milestones</h3><div id="ps-milestones"></div></div>
+        <div class="privacy-card"><div class="fw-bold mb-2 d-flex align-items-center gap-2"><i class="bi bi-lock text-muted"></i> Privacy Protected</div><div class="small text-secondary mb-2">Private info hidden from public view</div><ul class="small text-muted mb-0 ps-3"><li>College email &amp; password</li><li>Skill gaps &amp; quiz attempts</li><li>Saved &amp; applied internships</li></ul></div>
+      </div>
+    </div>
+  </main>
+  <script src="js/avatars.js"></script><script src="js/data.js"></script><script src="js/api.js"></script><script src="js/layout.js"></script><script src="js/profile.js"></script>
+  <script>initPublicStudentProfile();</script>
+</body>
+</html>

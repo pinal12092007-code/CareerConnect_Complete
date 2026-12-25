@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approve Internships — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="cc-sidebar"></aside>
+    <div class="main-content">
+      <header class="topbar" id="cc-topbar"></header>
+      <main class="page-body">
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="row g-3 mb-4">
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Pending Review</div><div class="kpi-number mt-1" id="ai-kpi-p">4</div><div class="small text-amber mt-1">Awaiting Link Check</div></div></div>
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Approved Live</div><div class="kpi-number mt-1" id="ai-kpi-a">28</div><div class="small text-teal mt-1">100% Official Links</div></div></div>
+              <div class="col-md-4"><div class="kpi-card"><div class="small fw-semibold text-secondary">Rejected / Flagged</div><div class="kpi-number mt-1" id="ai-kpi-r">3</div><div class="small text-danger mt-1">Third-Party or Fee Found</div></div></div>
+            </div>
+            <div class="cc-card">
+              <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="cc-card-title">Internship Verification Queue</h2><span class="cc-pill pill-gray" id="ai-pill-p">4 Pending</span></div>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 border-bottom pb-1">
+                <div class="cc-tabs"><button class="cc-tab-btn active" data-ai-tab="Pending" id="ai-tab-p">Pending (4)</button><button class="cc-tab-btn" data-ai-tab="Approved" id="ai-tab-a">Approved (28)</button><button class="cc-tab-btn" data-ai-tab="Rejected" id="ai-tab-r">Rejected (3)</button></div>
+                <select id="ai-mode-filter" class="cc-select mb-1" style="width:auto"><option value="All">All Modes</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+              </div>
+              <div class="cc-table-wrap"><table class="cc-table"><thead><tr><th>Role &amp; Company</th><th>Mode &amp; Stipend</th><th>Checks</th><th>Status</th><th class="text-end">Action</th></tr></thead><tbody id="ai-tbody"></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="cc-card mb-4">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-briefcase me-2 text-muted"></i>Quick Add Verified Internship</h2>
+              <div class="mb-2"><label class="cc-label">Role Title</label><input id="qi-role" class="cc-input" value="Data Science Intern"></div>
+              <div class="mb-2"><label class="cc-label">Company Name</label><input id="qi-company" class="cc-input" value="Swiggy"></div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label class="cc-label">Work Mode</label><select id="qi-mode" class="cc-select"><option>Hybrid</option><option>Remote</option><option>On-site</option></select></div>
+                <div class="col-6"><label class="cc-label">Stipend</label><input id="qi-stipend" class="cc-input" value="₹28,000/mo"></div>
+              </div>
+              <div class="mb-2"><label class="cc-label">Official Application Link</label><div class="input-icon-wrap"><i class="bi bi-link-45deg left-ico"></i><input id="qi-link" class="cc-input" placeholder="Paste official careers page link"></div></div>
+              <div class="mb-3"><label class="cc-label">Required Skills</label><div class="chip-input-box" id="qi-skills-box"></div></div>
+              <label class="d-flex align-items-center gap-2 small mb-3" style="cursor:pointer"><input type="checkbox" class="form-check-input mt-0" checked> Verified zero-fee official company listing</label>
+              <div class="row g-2">
+                <div class="col-6"><button type="button" id="qi-check-link" class="btn-cc-outline w-100">Check Link</button></div>
+                <div class="col-6"><button type="button" id="qi-publish-btn" class="btn-cc-primary w-100">Publish Listing</button></div>
+              </div>
+            </div>
+            <div class="cc-card">
+              <h2 class="cc-card-title mb-3"><i class="bi bi-shield-check me-2 text-muted"></i>Verification Policy</h2>
+              <div class="policy-green-box">
+                <div class="mb-1"><i class="bi bi-check2 me-2"></i>Official company portals only</div>
+                <div class="mb-1"><i class="bi bi-check2 me-2"></i>Zero student registration fees</div>
+                <div><i class="bi bi-check2 me-2"></i>Active deadline confirmed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+  <script>initAdminInternships();</script>
+</body>
+</html>

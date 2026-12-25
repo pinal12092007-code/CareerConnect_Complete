@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaboration Hub — CareerConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="cc-sidebar"></aside>
+    <div class="main-content">
+      <header class="topbar" id="cc-topbar"></header>
+      <main class="page-body">
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="tabs-bar-wrap">
+              <div class="cc-tabs">
+                <button class="cc-tab-btn active">Recommended Matches</button>
+                <button class="cc-tab-btn" onclick="showToast('Showing all verified campus students')">Browse Students</button>
+                <button class="cc-tab-btn" onclick="showToast('Showing open project teams')">Open Teams</button>
+              </div>
+              <div class="seg-group mb-2">
+                <button class="seg-btn" data-ch-skill="UI/UX">UI/UX</button>
+                <button class="seg-btn" data-ch-skill="Frontend">Frontend</button>
+                <button class="seg-btn" data-ch-skill="Backend">Backend</button>
+                <button class="seg-btn" data-ch-skill="Power BI">Power BI</button>
+              </div>
+            </div>
+            <div class="cc-card mb-3 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-3"><i class="bi bi-bullseye fs-4 text-secondary"></i><div><div class="small text-muted">Matching complementary skills for:</div><div class="fw-bold">Bike Rental Demand Prediction</div></div></div>
+              <div class="d-flex flex-wrap gap-2"><span class="cc-pill pill-red">Needed: Power BI</span><span class="cc-pill pill-indigo">UI/UX</span><span class="cc-pill pill-teal">Frontend</span></div>
+            </div>
+            <div class="row g-3" id="ch-teammates-grid"></div>
+          </div>
+          <div class="col-xl-4">
+            <div class="cc-card mb-4"><h2 class="cc-card-title mb-3"><i class="bi bi-people text-indigo me-2"></i>My Active Teams</h2><div id="ch-active-teams"></div></div>
+            <div class="cc-card"><h2 class="cc-card-title mb-3"><i class="bi bi-bell text-indigo me-2"></i><span id="ch-req-title">Collaboration Requests (2)</span></h2><div id="ch-requests-list"></div></div>
+          </div>
+        </div>
+        <div class="modal fade" id="createTeamModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content rounded-4 border-0 p-2"><div class="modal-header border-0"><h5 class="modal-title fw-bold">Create Project Team</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form id="create-team-form"><div class="modal-body pt-0"><div class="mb-2"><label class="cc-label">Team Name</label><input id="ct-name" class="cc-input" placeholder="e.g., Data Insights Crew" required></div></div><div class="modal-footer border-0"><button type="button" class="btn-cc-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-cc-primary">Create Team</button></div></form></div></div></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hubs.js"></script>
+  <script>initCollaborateHub();</script>
+</body>
+</html>
